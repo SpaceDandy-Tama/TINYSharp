@@ -1,6 +1,6 @@
 ﻿// TINY - This is not YAML
 //
-// Version Information (Current Version: v0.8.2)
+// Version Information (Current Version: v0.8.3)
 // - MultiDimensional Arrays are not supported.
 // - Dictionaries support built-in value types and strings.
 //
