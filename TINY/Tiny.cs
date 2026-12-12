@@ -1,10 +1,11 @@
 ﻿// TINY - This is not YAML
 //
-// Version Information (Current Version: v0.8.3)
+// Version Information (Current Version: v0.8.4)
 // - MultiDimensional Arrays are not supported.
 // - Dictionaries support built-in value types and strings.
 //
 // Changelog
+// - v0.8.4: Addresses a bug when serializing strings that contain '\r' and '\n'
 // - v0.8.3: Addresses a bug for deserializing tiny files with fields missing in the target object class.
 // - v0.8.2: Adds enum deserialization.
 // - v0.8.1: Addresses a bug when deserializing strings that contain ':'
@@ -16,7 +17,7 @@
 //
 //MIT License
 //
-//Copyright (c) 2023 Oğuz Can Soyselçuk
+//Copyright (c) 2023-2026 Oğuz Can Soyselçuk
 //
 //Permission is hereby granted, free of charge, to any person obtaining a copy
 //of this software and associated documentation files (the "Software"), to deal
@@ -46,10 +47,10 @@ namespace Tiny
 {
     internal static class Common
     {
-        static bool IsString(ref object o) => IsString(o.GetType());
-        static bool IsString(Type type) => type == typeof(string);
-        static bool IsArray(ref object o) => o != null && IsArray(o.GetType());
-        static bool IsArray(Type type) => type.IsArray;
+        internal static bool IsString(ref object o) => IsString(o.GetType());
+        internal static bool IsString(Type type) => type == typeof(string);
+        internal static bool IsArray(ref object o) => o != null && IsArray(o.GetType());
+        internal static bool IsArray(Type type) => type.IsArray;
         internal static bool Is1DArray(ref object o) => IsArray(ref o) && (o as Array).Rank == 1;
         internal static bool Is1DArray(Type type) => IsArray(type) && type.GetArrayRank() == 1;
         internal static bool IsMDArray(ref object o) => IsArray(ref o) && (o as Array).Rank > 1;
@@ -64,9 +65,9 @@ namespace Tiny
         internal static bool IsClass(Type type) => type.IsClass && !IsString(type) && !IsAnyTypeOfArray(type);
         internal static bool HasFields(ref object o) => IsStruct(ref o) || IsClass(ref o);
         internal static bool HasFields(Type type) => IsStruct(type) || IsClass(type);
-        static bool IsAnyTypeOfArray(ref object o) => IsArray(ref o) || IsList(ref o) || IsDictionary(ref o);
-        static bool IsAnyTypeOfArray(Type type) => IsArray(type) || IsList(type) || IsDictionary(type);
-        static bool IsGenericTypeAssignableFrom(ref object o, Type type) => o.GetType().IsGenericType && o.GetType().GetGenericTypeDefinition().IsAssignableFrom(type);
+        internal static bool IsAnyTypeOfArray(ref object o) => IsArray(ref o) || IsList(ref o) || IsDictionary(ref o);
+        internal static bool IsAnyTypeOfArray(Type type) => IsArray(type) || IsList(type) || IsDictionary(type);
+        internal static bool IsGenericTypeAssignableFrom(ref object o, Type type) => o.GetType().IsGenericType && o.GetType().GetGenericTypeDefinition().IsAssignableFrom(type);
         
     }
 
@@ -87,6 +88,8 @@ namespace Tiny
                 result += SerializeClassOrStruct(ref value, indent);
             else if (value == null)
                 result += "~\n";
+            else if (Common.IsString(ref value))
+                result += SerializeString(ref value);
             else
                 result += $"{value}\n";
 
@@ -168,6 +171,12 @@ namespace Tiny
             for (int i = 0; i < indent; i++)
                 result += "\t";
             return result;
+        }
+
+        private static string SerializeString(ref object value)
+        {
+            string str = value as string;
+            return str.Replace("\r", "\\r").Replace("\n", "\\n") + "\n";
         }
     }
 

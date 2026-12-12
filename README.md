@@ -4,11 +4,12 @@
 
 ## Version Information
 
-### Current Version: v0.8.3
+### Current Version: v0.8.4
 - MultiDimensional Arrays are not supported.
 - Dictionaries support built-in value types and strings.
 
 ### Changelog
+- **v0.8.4**: Addresses a bug when serializing strings that contain '\r' and '\n'
 - **v0.8.3**: Addresses a bug for deserializing tiny files with fields missing in the target object class.
 - **v0.8.2**: Adds enum deserialization.
 - **v0.8.1**: Addresses a bug when deserializing strings that contain `':'`.
@@ -18,12 +19,12 @@
 - **v1.0**: Will add MultiDimensional Array support.
 - **v0.9**: Will add Dictionary custom value type support.
 
-## Output from TINYSample Project
+## Example Output from the included TINYSample Project
 ```
 MyBoolean: True
-MyString: Lorem Ipsum...
+MyString: Lorem Ipsum...\nLorem: Ipsum...\Hello	"World!" \r\n
 MyInteger: 123
-MyFloat: 1.5
+MyFloat: 1,5
 MyChar: A
 MySingleDimensionArray: 
 	- 1
@@ -58,7 +59,8 @@ MySimpleClass:
 	MyUShort: 0
 	MyUInt: 4294967295
 	MyLong: 9223372036854775807
-	MyDouble: 3.14159265358979
+	MyDouble: 3,14159265358979
+MyEnum: EnumItemName
 ```
 
 ## How to Use

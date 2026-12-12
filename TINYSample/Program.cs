@@ -37,6 +37,7 @@ namespace TinySample
         public Dictionary<int, string> MyDictionary;
         public MyStruct MyStruct;
         public MySimpleClass MySimpleClass;
+        public MyEnum MyEnum;
 
         //Things not to serialize:
         [System.NonSerialized] public int MyNonSerializedPublicInteger;
@@ -49,6 +50,11 @@ namespace TinySample
     {
         //public Dictionary<string, List<string>> MyDictionaryOfLists; //Not Supported Yet
         public Vector2[] MyArrayOfVectors;
+    }
+
+    public enum MyEnum
+    {
+        EnumItemName,
     }
 
     internal class Program
@@ -66,7 +72,7 @@ namespace TinySample
 
             MyClass myClass = new MyClass();
             myClass.MyBoolean = true;
-            myClass.MyString = "Lorem Ipsum...";
+            myClass.MyString = "Lorem Ipsum...\nLorem: Ipsum...\\Hello\t\"World!\"\0\r\n";
             myClass.MyInteger = 123;
             myClass.MyFloat = 1.5f;
             myClass.MyChar = 'A';
@@ -86,6 +92,7 @@ namespace TinySample
                 MyArrayOfVectors = new Vector2[] { new Vector2() { x = 1, y = 2 }, new Vector2() { x = 3, y = 4 }, }
             };
             myClass.MySimpleClass = mySimpleClass;
+            myClass.MyEnum = MyEnum.EnumItemName;
 
             string myClassTiny = Tiny.Serializer.Serialize(myClass);
             File.WriteAllText("myClass.tiny", myClassTiny);
@@ -95,6 +102,7 @@ namespace TinySample
             string myDesierializedClassTiny = Tiny.Serializer.Serialize(myDeserializedClass);
             File.WriteAllText("myDeserializedClass.tiny", myDesierializedClassTiny);
 
+            Console.WriteLine("Press Enter to continue...");
             Console.Read();
         }
     }
