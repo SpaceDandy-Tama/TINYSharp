@@ -4,11 +4,12 @@
 
 ## Version Information
 
-### Current Version: v0.8.4
+### Current Version: v0.8.5
 - MultiDimensional Arrays are not supported.
 - Dictionaries support built-in value types and strings.
 
 ### Changelog
+- **v0.8.5**: Addresses a bug when serializing and deserializing strings that contain '\r', '\n' and '\\'
 - **v0.8.4**: Addresses a bug when serializing strings that contain '\r' and '\n'
 - **v0.8.3**: Addresses a bug for deserializing tiny files with fields missing in the target object class.
 - **v0.8.2**: Adds enum deserialization.
@@ -22,7 +23,9 @@
 ## Example Output from the included TINYSample Project
 ```
 MyBoolean: True
-MyString: Lorem Ipsum...\nLorem: Ipsum...\Hello	"World!" \r\n
+MyString: ~ means \null
+MyOtherString: \nLorem Ipsum: \\Hello	"World!" \r\n
+MyPath: P:\Pewpew\Pew\pew.pew
 MyInteger: 123
 MyFloat: 1,5
 MyChar: A

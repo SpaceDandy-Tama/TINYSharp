@@ -27,6 +27,8 @@ namespace TinySample
         //Things to serialize:
         public bool MyBoolean;
         public string MyString;
+        public string MyOtherString;
+        public string MyPath;
         public int MyInteger;
         public float MyFloat;
         public char MyChar;
@@ -72,7 +74,9 @@ namespace TinySample
 
             MyClass myClass = new MyClass();
             myClass.MyBoolean = true;
-            myClass.MyString = "Lorem Ipsum...\nLorem: Ipsum...\\Hello\t\"World!\"\0\r\n";
+            myClass.MyString = "~ means \\null";
+            myClass.MyOtherString = "\nLorem Ipsum: \\Hello\t\"World!\"\0\r\n";
+            myClass.MyPath = "P:\\Pewpew\\Pew\\pew.pew";
             myClass.MyInteger = 123;
             myClass.MyFloat = 1.5f;
             myClass.MyChar = 'A';

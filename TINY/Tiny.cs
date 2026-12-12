@@ -1,10 +1,11 @@
 ﻿// TINY - This is not YAML
 //
-// Version Information (Current Version: v0.8.4)
+// Version Information (Current Version: v0.8.5)
 // - MultiDimensional Arrays are not supported.
 // - Dictionaries support built-in value types and strings.
 //
 // Changelog
+// - v0.8.5: Addresses a bug when serializing and deserializing strings that contain '\r', '\n' and '\\'
 // - v0.8.4: Addresses a bug when serializing strings that contain '\r' and '\n'
 // - v0.8.3: Addresses a bug for deserializing tiny files with fields missing in the target object class.
 // - v0.8.2: Adds enum deserialization.
@@ -176,7 +177,12 @@ namespace Tiny
         private static string SerializeString(ref object value)
         {
             string str = value as string;
-            return str.Replace("\r", "\\r").Replace("\n", "\\n") + "\n";
+            if (str.Contains("\n") || str.Contains("\r"))
+            {
+                str = str.Replace("\\", "\\\\").Replace("\r", "\\r").Replace("\n", "\\n");
+            }
+
+            return str + "\n";
         }
     }
 
@@ -518,7 +524,7 @@ namespace Tiny
                 if (type.IsEnum)
                     value = Enum.Parse(type, valueString, true);
                 else if (type == typeof(string))
-                    value = valueString;
+                    value = (valueString.Contains("\n") || valueString.Contains("\r")) ? DeserializeString(ref valueString) : valueString;
                 else if (type == typeof(bool))
                     value = ConvertStringToBoolean(ref valueString);
                 else if (type == typeof(byte))
@@ -552,6 +558,44 @@ namespace Tiny
             }
 
             return value;
+        }
+
+        private static object DeserializeString(ref string text)
+        {
+            if (text == null)
+                return null;
+
+            string result = "";
+
+            for(int i  = 0; i < text.Length; i++)
+            {
+                if (text[i] == '\\' && i + 1 < text.Length)
+                {
+                    if (text[i + 1] == 'r')
+                    {
+                        result += '\r';
+                        i++;
+                        continue;
+                    }
+                    else if (text[i + 1] == 'n')
+                    {
+                        result += '\n';
+                        i++;
+                        continue;
+                    }
+                    else if(text[i + 1] == '\\')
+                    {
+                        result += '\\';
+                        i++;
+                        continue;
+                    }
+                }
+
+                result += text[i];
+            }
+
+            Console.WriteLine(result);
+            return result;
         }
 
         private static bool? ConvertStringToBoolean(ref string text)
