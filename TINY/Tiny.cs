@@ -1,10 +1,11 @@
 ﻿// TINY - This is not YAML
 //
-// Version Information (Current Version: v0.8.5)
+// Version Information (Current Version: v0.8.6)
 // - MultiDimensional Arrays are not supported.
 // - Dictionaries support built-in value types and strings.
 //
 // Changelog
+// - v0.8.6: Removed a debug line
 // - v0.8.5: Addresses a bug when serializing and deserializing strings that contain '\r', '\n' and '\\'
 // - v0.8.4: Addresses a bug when serializing strings that contain '\r' and '\n'
 // - v0.8.3: Addresses a bug for deserializing tiny files with fields missing in the target object class.
@@ -594,7 +595,6 @@ namespace Tiny
                 result += text[i];
             }
 
-            Console.WriteLine(result);
             return result;
         }
 
